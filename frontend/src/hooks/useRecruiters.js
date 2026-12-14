@@ -1,17 +1,27 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import api from '../lib/api'
 
-export function useRecruiters(page = 1) {
+export function useRecruiters() {
   const [recruiters, setRecruiters] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const [total, setTotal] = useState(0)
+  const [page, setPage] = useState(1)
+  const [search, setSearch] = useState('')
 
-  useEffect(() => {
+  const fetchRecruiters = useCallback(async () => {
     setLoading(true)
-    api.get('/recruiters', { params: { page } })
-      .then(res => setRecruiters(res.data))
-      .catch(() => setRecruiters([]))
-      .finally(() => setLoading(false))
-  }, [page])
+    try {
+      const res = await api.get('/recruiters', { params: { search, page, per_page: 20 } })
+      setRecruiters(res.data.recruiters || [])
+      setTotal(res.data.total || 0)
+    } catch {
+      setRecruiters([])
+    } finally {
+      setLoading(false)
+    }
+  }, [search, page])
 
-  return { recruiters, loading }
+  useEffect(() => { fetchRecruiters() }, [fetchRecruiters])
+
+  return { recruiters, loading, total, page, setPage, search, setSearch, refetch: fetchRecruiters }
 }

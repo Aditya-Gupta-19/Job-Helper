@@ -1,36 +1,69 @@
 # Dependencies
 node_modules/
-frontend/node_modules/
 
 # Build output
 frontend/dist/
-backend/__pycache__/
-backend/**/__pycache__/
 *.pyc
+__pycache__/
+**/__pycache__/
 
-# Environment
+# Environment — NEVER commit these
 .env
+.env.*
+!.env.example
 frontend/.env
+frontend/.env.*
+!frontend/.env.example
 backend/.env
+backend/.env.*
+!backend/.env.example
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Python
 *.egg-info/
 venv/
 .venv/
-backend/venv/
-backend/.venv/
+*.pyo
 
 # Test
 .coverage
 htmlcov/
 .pytest_cache/
+backend/tests/
+
+# SQLite dev database
+backend/job_helper_dev.db
+backend/*.db
+
+# Docker
+*.log
+
+# Not needed for production
+HR_Contact_Database.xlsx
+PROJECT_STATE.md
+agent.md
+CLAUDE.md
+docs/
+sql/
+tasks/
+
+# Third-party tool configs
+.qodo/
+.github/modernize/
+
+# Claude Code
+.claude/settings.local.json
